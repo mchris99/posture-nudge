@@ -73,3 +73,10 @@ To install the newest one:
 Builds share one debug signing key (`app/debug.keystore`), so each new test build installs over the
 last one and keeps your schedules. Play Store releases use a separate upload key that is never
 committed.
+
+## Exercise animations
+
+The looping animations in `app/src/main/assets/anim/` are original stick-figure drawings made by
+`tools/make_exercise_gifs.py` (needs Pillow). To change one, edit its keyframes in that script and
+run `python3 tools/make_exercise_gifs.py <exercise_id>`. A unit test checks that every exercise in
+`exercises.json` has an animation.

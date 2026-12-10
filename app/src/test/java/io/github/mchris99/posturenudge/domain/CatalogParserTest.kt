@@ -45,4 +45,11 @@ class CatalogParserTest {
         assertEquals(listOf("a"), c.exercises.map { it.id })
         assertEquals(listOf("a"), c.routines.single().exerciseIds)
     }
+
+    @Test
+    fun everyExerciseHasAnAnimation() {
+        val dir = listOf("src/main/assets/anim", "app/src/main/assets/anim").map(::File).first { it.isDirectory }
+        val missing = CatalogParser.parse(bundled()).exercises.map { it.id }.filter { !File(dir, "$it.gif").exists() }
+        org.junit.Assert.assertTrue("No animation for $missing", missing.isEmpty())
+    }
 }

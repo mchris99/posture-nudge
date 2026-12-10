@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.Timer
@@ -113,11 +115,15 @@ private fun CatalogList(catalog: Catalog, modifier: Modifier, onExercise: (Strin
 
 @Composable
 private fun ExerciseDetail(e: Exercise, modifier: Modifier, onBack: () -> Unit) {
-    Column(modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(
+        modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
             Text(e.name, style = MaterialTheme.typography.headlineSmall)
         }
+        ExerciseAnimation(e.id, e.name, Modifier.align(Alignment.CenterHorizontally))
         ExerciseBody(e)
         CountdownTimer(seconds = e.seconds, key = e.id)
     }
