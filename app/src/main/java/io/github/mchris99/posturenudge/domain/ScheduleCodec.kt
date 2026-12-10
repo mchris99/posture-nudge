@@ -31,6 +31,7 @@ object ScheduleCodec {
                 put("start", s.start.toString())
                 put("end", s.end.toString())
                 put("interval", s.intervalMinutes)
+                put("jitter", s.jitterMinutes)
                 put("quiet", JsonArray(s.quietBlocks.map { q ->
                     buildJsonObject {
                         put("start", q.start.toString())
@@ -63,5 +64,8 @@ object ScheduleCodec {
                 )
             }.getOrNull()
         } ?: emptyList(),
+        // Older saves have no offset; one that no longer fits the interval is trimmed, not dropped.
+        jitterMinutes = (o["jitter"]?.jsonPrimitive?.int ?: 0)
+            .coerceIn(0, Schedule.maxJitter(o.getValue("interval").jsonPrimitive.int).coerceAtLeast(0)),
     )
 }

@@ -156,7 +156,8 @@ private fun ScheduleCard(s: Schedule, onToggle: (Boolean) -> Unit, onEdit: () ->
                 )
                 val quiet = if (s.quietBlocks.isEmpty()) "" else
                     " · quiet ${s.quietBlocks.joinToString { "${it.start.pretty()}-${it.end.pretty()}" }}"
-                Text("Every ${s.intervalMinutes} min$quiet", style = MaterialTheme.typography.bodySmall)
+                val offset = if (s.jitterMinutes == 0) "" else " ±${s.jitterMinutes}"
+                Text("Every ${s.intervalMinutes} min$offset$quiet", style = MaterialTheme.typography.bodySmall)
             }
             Switch(checked = s.enabled, onCheckedChange = onToggle)
         }
@@ -177,6 +178,8 @@ private fun ScheduleEditor(
     var start by remember { mutableStateOf(initial.start) }
     var end by remember { mutableStateOf(initial.end) }
     var interval by remember { mutableFloatStateOf(initial.intervalMinutes.toFloat()) }
+    var jitter by remember { mutableFloatStateOf(initial.jitterMinutes.toFloat()) }
+    val maxJitter = Schedule.maxJitter(interval.roundToInt())
     var quiet by remember { mutableStateOf(initial.quietBlocks.firstOrNull()) }
     var picking by remember { mutableStateOf<String?>(null) }
 
@@ -211,9 +214,23 @@ private fun ScheduleEditor(
                 Text("Every ${interval.roundToInt()} minutes", style = MaterialTheme.typography.labelLarge)
                 Slider(
                     value = interval,
-                    onValueChange = { interval = (it / 5f).roundToInt() * 5f },
+                    onValueChange = {
+                        interval = (it / 5f).roundToInt() * 5f
+                        jitter = jitter.coerceAtMost(Schedule.maxJitter(interval.roundToInt()).toFloat())
+                    },
                     valueRange = Schedule.MIN_INTERVAL.toFloat()..120f,
                     steps = (120 - Schedule.MIN_INTERVAL) / 5 - 1,
+                )
+                Text(
+                    if (jitter.roundToInt() == 0) "Random offset: off"
+                    else "Random offset: up to ${jitter.roundToInt()} min early or late",
+                    style = MaterialTheme.typography.labelLarge,
+                )
+                Slider(
+                    value = jitter,
+                    onValueChange = { jitter = it.roundToInt().toFloat() },
+                    valueRange = 0f..maxJitter.toFloat(),
+                    steps = (maxJitter - 1).coerceAtLeast(0),
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("Quiet time (e.g. lunch)", Modifier.weight(1f))
@@ -239,6 +256,7 @@ private fun ScheduleEditor(
                         initial.copy(
                             name = name.trim(), days = days, start = start, end = end,
                             intervalMinutes = interval.roundToInt(), quietBlocks = listOfNotNull(quiet),
+                            jitterMinutes = jitter.roundToInt().coerceIn(0, maxJitter),
                         ),
                     )
                 },

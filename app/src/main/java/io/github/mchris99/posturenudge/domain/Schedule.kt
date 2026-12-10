@@ -18,6 +18,9 @@ data class TimeRange(val start: LocalTime, val end: LocalTime) {
  * Nudges land on a fixed grid: start, start + interval, start + 2 x interval ... while before [end].
  * A grid (instead of "interval after the last nudge") means a late or skipped nudge never shifts
  * the rest of the day, which is how the old app's timing drifted.
+ *
+ * [jitterMinutes] moves each nudge a random amount, up to that many minutes early or late, so they
+ * feel less predictable. The grid itself never moves, so the offsets don't add up over the day.
  */
 data class Schedule(
     val id: String,
@@ -28,9 +31,11 @@ data class Schedule(
     val end: LocalTime,
     val intervalMinutes: Int,
     val quietBlocks: List<TimeRange> = emptyList(),
+    val jitterMinutes: Int = 0,
 ) {
     init {
         require(intervalMinutes in MIN_INTERVAL..MAX_INTERVAL) { "Interval must be $MIN_INTERVAL to $MAX_INTERVAL minutes" }
+        require(jitterMinutes in 0..maxJitter(intervalMinutes)) { "Random offset must be 0 to ${maxJitter(intervalMinutes)} minutes" }
         require(start.isBefore(end)) { "Schedule must start before it ends (overnight windows aren't supported)" }
     }
 
@@ -38,6 +43,12 @@ data class Schedule(
         /** 15 minutes keeps the app under Android's limit of 7 while-idle alarms per hour in Doze. */
         const val MIN_INTERVAL = 15
         const val MAX_INTERVAL = 240
+
+        /**
+         * Largest random offset for an interval: a third of it. Two neighbouring nudges then stay
+         * at least a third of an interval apart (10 minutes for every 30) and never swap order.
+         */
+        fun maxJitter(intervalMinutes: Int): Int = intervalMinutes / 3
 
         val WEEKDAYS: Set<DayOfWeek> = setOf(
             DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY, DayOfWeek.FRIDAY,

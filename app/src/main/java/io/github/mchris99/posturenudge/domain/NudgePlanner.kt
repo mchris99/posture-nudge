@@ -2,7 +2,10 @@ package io.github.mchris99.posturenudge.domain
 
 import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalTime
 import java.time.ZonedDateTime
+import java.util.Random
 
 /** The single next nudge the app will set an alarm for. */
 data class PlannedNudge(
@@ -27,8 +30,8 @@ object NudgePlanner {
      *
      * @param pausedUntil nothing fires before this instant (the Pause button).
      * @param snoozeAt a one-off nudge (the Snooze button); ignored if it is in the past.
-     * @param lastShownAt when the last nudge was shown. Scheduled slots closer to it than half an
-     *   interval are skipped, so a snooze doesn't cause two nudges a few minutes apart.
+     * @param lastShownAt when the last nudge was shown. Scheduled nudges closer to it than half the
+     *   shortest normal gap are skipped, so a snooze doesn't cause two nudges a few minutes apart.
      */
     fun next(
         schedules: List<Schedule>,
@@ -60,20 +63,26 @@ object NudgePlanner {
 
     private fun nextForSchedule(schedule: Schedule, after: ZonedDateTime, lastShownAt: Instant?): PlannedNudge? {
         val afterInstant = after.toInstant()
-        val earliest = lastShownAt?.plusSeconds(schedule.intervalMinutes * 60L / 2)
+        // With offsets, neighbouring nudges can be as close as interval - 2 x offset.
+        val minGapSeconds = (schedule.intervalMinutes - 2 * schedule.jitterMinutes) * 60L / 2
+        val earliest = lastShownAt?.plusSeconds(minGapSeconds)
         val startMinute = schedule.start.toSecondOfDay() / 60
         val endMinute = schedule.end.toSecondOfDay() / 60
         var date = after.toLocalDate()
 
+        // Every slot of the day is checked, not just later ones: an offset can push a slot that is
+        // already past to a time that is still ahead. Offsets never leave the window, so nothing
+        // crosses midnight.
         repeat(SEARCH_DAYS.toInt()) {
             if (date.dayOfWeek in schedule.days) {
                 var minute = startMinute
                 while (minute < endMinute) {
                     val localTime = schedule.start.plusMinutes((minute - startMinute).toLong())
                     if (schedule.quietBlocks.none { localTime in it }) {
+                        val shifted = shifted(schedule, date, localTime)
                         // ZonedDateTime.of moves times inside a spring-forward gap to after the gap,
                         // and picks the earlier offset in a fall-back overlap.
-                        val at = ZonedDateTime.of(date, localTime, after.zone).toInstant()
+                        val at = ZonedDateTime.of(date, shifted, after.zone).toInstant()
                         if (at.isAfter(afterInstant) && (earliest == null || !at.isBefore(earliest))) {
                             return PlannedNudge(at, schedule.id, schedule.intervalMinutes)
                         }
@@ -84,6 +93,27 @@ object NudgePlanner {
             date = date.plusDays(1)
         }
         return null
+    }
+
+    /**
+     * The slot moved by its random offset. The offset is seeded by the schedule and the slot, so
+     * working out the plan again (after a reboot, an edit, a snooze) gives the same time instead of
+     * a new roll. If the move would leave the schedule's hours or land in quiet time, the slot
+     * keeps its normal time.
+     */
+    internal fun shifted(schedule: Schedule, date: LocalDate, slot: LocalTime): LocalTime {
+        val j = schedule.jitterMinutes
+        if (j == 0) return slot
+        val slotKey = date.toEpochDay() * 1440 + slot.toSecondOfDay() / 60
+        val seed = schedule.id.hashCode().toLong() * 1_000_003L xor slotKey
+        val offset = Random(seed).nextInt(2 * j + 1) - j
+        val slotMinute = slot.toSecondOfDay() / 60
+        val movedMinute = slotMinute + offset
+        val startMinute = schedule.start.toSecondOfDay() / 60
+        val endMinute = schedule.end.toSecondOfDay() / 60
+        if (movedMinute < startMinute || movedMinute >= endMinute) return slot
+        val moved = LocalTime.ofSecondOfDay(movedMinute * 60L)
+        return if (schedule.quietBlocks.any { moved in it }) slot else moved
     }
 
     /**

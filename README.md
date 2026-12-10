@@ -48,6 +48,12 @@ An alarm that arrives more than half an interval late is skipped instead of show
 get a burst of stale nudges. Minimum interval is 15 minutes, which stays under Android's limit
 of 7 while-idle alarms per hour in Doze.
 
+Each schedule can also have a **random offset** of up to a third of its interval. Every nudge
+moves up to that many minutes early or late, but the grid underneath stays put, so offsets never
+add up over the day. Each slot's offset is seeded by the schedule and the slot, so planning again
+after a reboot or an edit gives the same time. An offset that would leave the schedule's hours or
+land in quiet time is dropped for that slot.
+
 Tapping **Done** on a nudge counts as using the app, which keeps Android from moving it into a
 lower App Standby Bucket where alarms are rationed.
 
