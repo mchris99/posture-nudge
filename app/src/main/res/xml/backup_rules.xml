@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only settings and schedules exist; backing them up lets a new phone keep your schedule. -->
+<full-backup-content>
+    <include domain="file" path="datastore/" />
+    <exclude domain="file" path="debug-log.txt" />
+</full-backup-content>

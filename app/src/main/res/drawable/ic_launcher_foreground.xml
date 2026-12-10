@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original mark: a standing figure with a straight spine line. 108dp adaptive canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,30a6,6 0,1 1,-0.01 0z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M54,42L54,64M54,64L46,80M54,64L62,80M42,50L66,50" />
+    <path
+        android:strokeColor="#8FD3C1"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M70,30L70,80" />
+</vector>

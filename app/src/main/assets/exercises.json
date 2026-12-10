@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "exercises": [
+    {
+      "id": "chin_tuck", "name": "Chin tuck", "target": "NECK", "desk": "true", "seconds": 60,
+      "summary": "Moves your head back over your shoulders to undo forward-head posture.",
+      "steps": [
+        "Sit or stand tall, eyes looking straight ahead.",
+        "Slide your chin straight back, as if making a double chin. Don't tip your head down.",
+        "Hold, then relax forward again."
+      ],
+      "dose": "Hold 5 s, repeat 10 times"
+    },
+    {
+      "id": "neck_side_stretch", "name": "Neck side stretch", "target": "NECK", "desk": "true", "seconds": 60,
+      "summary": "Eases tension along the side of the neck and top of the shoulder.",
+      "steps": [
+        "Sit tall and let both shoulders drop.",
+        "Tilt your right ear toward your right shoulder until you feel a gentle stretch on the left.",
+        "Hold, return to center, then switch sides."
+      ],
+      "dose": "Hold 20 s each side"
+    },
+    {
+      "id": "neck_rotation", "name": "Slow neck turns", "target": "NECK", "desk": "true", "seconds": 45,
+      "summary": "Gently restores turning range after long screen time.",
+      "steps": [
+        "Sit tall with your chin level.",
+        "Turn your head slowly to look over one shoulder, only as far as is comfortable.",
+        "Pause, return to center, and turn to the other side."
+      ],
+      "dose": "5 slow turns each side"
+    },
+    {
+      "id": "scap_squeeze", "name": "Shoulder blade squeeze", "target": "UPPER_BACK", "desk": "true", "seconds": 60,
+      "summary": "Wakes up the muscles that hold your shoulders back.",
+      "steps": [
+        "Sit tall with arms relaxed at your sides.",
+        "Draw your shoulder blades back and slightly down, as if tucking them into back pockets.",
+        "Hold without shrugging, then release."
+      ],
+      "dose": "Hold 5 s, repeat 10 times"
+    },
+    {
+      "id": "wall_angel", "name": "Wall angel", "target": "UPPER_BACK", "desk": "false", "seconds": 90,
+      "summary": "Trains shoulders and upper back to move without rounding forward.",
+      "steps": [
+        "Stand with your back against a wall, feet a small step away from it.",
+        "Raise your arms into a goalpost shape, backs of the hands toward the wall.",
+        "Slowly slide your arms up and down, keeping your lower back and head near the wall.",
+        "Stop where you lose contact and work within that range."
+      ],
+      "dose": "2 sets of 8 slow slides"
+    },
+    {
+      "id": "shoulder_rolls", "name": "Shoulder rolls", "target": "UPPER_BACK", "desk": "true", "seconds": 30,
+      "summary": "A quick reset for shoulders that have crept up toward your ears.",
+      "steps": [
+        "Lift both shoulders up toward your ears.",
+        "Roll them back and down in a slow circle.",
+        "Finish with shoulders low and relaxed."
+      ],
+      "dose": "10 slow backward rolls"
+    },
+    {
+      "id": "brueggers", "name": "Bruegger's relief position", "target": "UPPER_BACK", "desk": "true", "seconds": 60,
+      "summary": "A seated reset that reverses the hunched-over desk shape.",
+      "steps": [
+        "Sit at the front edge of your chair, feet wide and flat.",
+        "Let your arms hang, then turn your palms forward and thumbs out.",
+        "Lift your chest, draw your shoulders back and tuck your chin slightly.",
+        "Breathe slowly while holding the position."
+      ],
+      "dose": "Hold 10 s, repeat 5 times"
+    },
+    {
+      "id": "doorway_stretch", "name": "Doorway chest stretch", "target": "CHEST", "desk": "false", "seconds": 60,
+      "summary": "Opens tight chest muscles that pull the shoulders forward.",
+      "steps": [
+        "Stand in a doorway with forearms on the frame, elbows at about shoulder height.",
+        "Step one foot through and lean gently forward until you feel the chest stretch.",
+        "Keep your ribs down and don't arch your lower back."
+      ],
+      "dose": "Hold 30 s, repeat 2 times"
+    },
+    {
+      "id": "hands_behind_head", "name": "Seated chest opener", "target": "CHEST", "desk": "true", "seconds": 45,
+      "summary": "A desk version of the chest stretch when there's no doorway handy.",
+      "steps": [
+        "Sit tall and lace your fingers lightly behind your head.",
+        "Draw your elbows back and lift your chest toward the ceiling.",
+        "Breathe in as you open, breathe out as you relax."
+      ],
+      "dose": "Hold 5 s, repeat 6 times"
+    },
+    {
+      "id": "thoracic_extension", "name": "Chair back extension", "target": "UPPER_BACK", "desk": "true", "seconds": 60,
+      "summary": "Bends the mid-back the opposite way from slouching.",
+      "steps": [
+        "Sit back in a chair whose backrest reaches your mid-back.",
+        "Support your head with your hands, elbows forward.",
+        "Lean back over the top of the backrest, lifting your chest, then return."
+      ],
+      "dose": "8 to 10 slow repetitions"
+    },
+    {
+      "id": "seated_twist", "name": "Seated twist", "target": "UPPER_BACK", "desk": "true", "seconds": 60,
+      "summary": "Rotates the spine to loosen up after sitting still.",
+      "steps": [
+        "Sit tall with both feet flat.",
+        "Turn your upper body to the right, using the chair back or armrest for a light assist.",
+        "Keep your hips facing forward. Hold, then switch sides."
+      ],
+      "dose": "Hold 15 s each side, 2 rounds"
+    },
+    {
+      "id": "side_bend", "name": "Standing side bend", "target": "CORE_HIPS", "desk": "false", "seconds": 45,
+      "summary": "Lengthens the sides of the trunk after holding one position.",
+      "steps": [
+        "Stand with feet hip-width apart.",
+        "Reach one arm overhead and lean gently to the opposite side.",
+        "Keep your chest facing forward. Return and switch sides."
+      ],
+      "dose": "Hold 15 s each side"
+    },
+    {
+      "id": "cat_cow", "name": "Cat-cow", "target": "CORE_HIPS", "desk": "false", "seconds": 60,
+      "summary": "Moves the whole spine through bending and arching.",
+      "steps": [
+        "Start on hands and knees, hands under shoulders and knees under hips.",
+        "Breathe in: let your belly drop and lift your chest and gaze.",
+        "Breathe out: round your back toward the ceiling and tuck your chin.",
+        "Move slowly between the two."
+      ],
+      "dose": "10 slow cycles"
+    },
+    {
+      "id": "hip_flexor", "name": "Kneeling hip flexor stretch", "target": "CORE_HIPS", "desk": "false", "seconds": 60,
+      "summary": "Stretches the front of the hip, which shortens from sitting.",
+      "steps": [
+        "Kneel on one knee (use a cushion) with the other foot flat in front.",
+        "Tuck your tailbone slightly and shift your hips forward.",
+        "Feel the stretch at the front of the back hip. Switch sides."
+      ],
+      "dose": "Hold 30 s each side"
+    },
+    {
+      "id": "glute_bridge", "name": "Glute bridge", "target": "CORE_HIPS", "desk": "false", "seconds": 60,
+      "summary": "Strengthens the hips that support upright standing.",
+      "steps": [
+        "Lie on your back, knees bent, feet flat and hip-width apart.",
+        "Press through your heels and lift your hips until your body forms a line from knees to shoulders.",
+        "Pause at the top, then lower slowly."
+      ],
+      "dose": "2 sets of 10"
+    },
+    {
+      "id": "stand_reach", "name": "Stand and reach", "target": "DESK", "desk": "true", "seconds": 30,
+      "summary": "The simplest break: get out of the chair and lengthen.",
+      "steps": [
+        "Stand up from your chair.",
+        "Reach both arms overhead and stretch tall through your fingertips.",
+        "Lower your arms and take two slow breaths before sitting back down."
+      ],
+      "dose": "3 reaches"
+    },
+    {
+      "id": "seated_reset", "name": "Seated posture reset", "target": "DESK", "desk": "true", "seconds": 30,
+      "summary": "A 30-second checklist for how you're sitting right now.",
+      "steps": [
+        "Slide your hips to the back of the chair.",
+        "Feet flat, knees about level with your hips.",
+        "Stack ribs over hips and ears over shoulders.",
+        "Check that your screen's top edge is near eye level."
+      ],
+      "dose": "Once"
+    },
+    {
+      "id": "wrist_stretch", "name": "Wrist and forearm stretch", "target": "DESK", "desk": "true", "seconds": 45,
+      "summary": "Relieves forearms that have been typing or mousing.",
+      "steps": [
+        "Hold one arm out, palm up.",
+        "With the other hand, gently pull the fingers down and back.",
+        "Hold, then turn the palm down and gently press the back of the hand. Switch arms."
+      ],
+      "dose": "Hold 15 s each position, each arm"
+    }
+  ],
+  "routines": [
+    { "id": "desk3", "name": "3-minute desk reset", "exercises": ["seated_reset", "chin_tuck", "scap_squeeze", "shoulder_rolls"] },
+    { "id": "upper5", "name": "5-minute upper body", "exercises": ["chin_tuck", "neck_side_stretch", "brueggers", "thoracic_extension", "hands_behind_head"] },
+    { "id": "stand5", "name": "4-minute standing break", "exercises": ["stand_reach", "wall_angel", "doorway_stretch", "side_bend"] }
+  ]
+}

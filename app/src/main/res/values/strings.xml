@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Posture Nudge</string>
+    <string name="channel_wrist_name">Wrist nudges</string>
+    <string name="channel_wrist_desc">Posture nudges for your Fitbit. No sound or phone vibration; they clear themselves.</string>
+    <string name="channel_wrist_low_name">Wrist nudges (quieter)</string>
+    <string name="channel_wrist_low_desc">Low-importance version, kept only if your Fitbit still buzzes for it.</string>
+    <string name="channel_silent_name">Silent nudges</string>
+    <string name="channel_silent_desc">Phone-only mode for people without a Fitbit. Minimized and silent.</string>
+    <string name="action_done">Done</string>
+    <string name="action_snooze">Snooze 10 min</string>
+</resources>
